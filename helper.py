@@ -1,3 +1,5 @@
+import json
+
 def isValidOp(input):
     """
     Returns True if the user's input is a valid operation, and False otherwise.
@@ -39,6 +41,7 @@ def isValidOp(input):
             return True
         return False
    
+
 
 
 #TODO 3: write functions that update JSON file (and creates it if it doesn't exist) based on the actions defined above
