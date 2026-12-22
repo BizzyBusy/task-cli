@@ -4,7 +4,7 @@ def isValidOp(input):
     """
     Returns True if the user's input is a valid operation, and False otherwise.
     
-    The parameter input is a list containing the arguments provided by the user, starting at input[1] (input is the direct result of sys.argv function called during app startup, and thus input[0] does not contain relevant information).
+    input: A list containing the arguments provided by the user, starting at input[1] (input is the direct result of sys.argv function called during app startup, and thus input[0] does not contain relevant information).
     """
 
     if len(input) < 2:
