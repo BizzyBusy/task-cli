@@ -1,5 +1,6 @@
 import unittest
 import helper
+from TaskManager import *
 
 class TestCheckerMethod(unittest.TestCase):
     """
@@ -95,8 +96,48 @@ class TestCheckerMethod(unittest.TestCase):
             self.assertFalse(helper.isValidOp(["", "list", arg, "a"]), '"list" operation takes exactly 1 optional argument.')
 
         
+
+class TestTaskManagerMethods(unittest.TestCase):
+    """
+    Tests the correctness of Task methods/operations to ensure expected results.
+    """
+
+    def test_correctID(self):
+        """
+        Testing to ensure the id of a newly created task is correctly assigned.
+        """
+        manager = TaskManager()
+        manager.createTask("Buy groceries.")
+        self.assertTrue(len(manager.table) == 1, "A task wasn't entered into the task table")
+        self.assertTrue(manager.max_id == 1, "The max id was not updated")
+        self.assertTrue(1 in manager.table.keys(), "The id of the task wasn't set to 1 despite being the first task created.")
+        
+        manager.deleteTask(1)
+        self.assertTrue(len(manager.table) == 0, "The task wasn't removed from the table.")
+        self.assertTrue(manager.max_id == 1, "The max id was incorrectly reduced.")
+
+        manager.createTask("Mow the lawn.")
+        self.assertTrue(manager.max_id == 1, "The max id was incorrectly increased past 1 despite id 1 being available.")
+        self.assertTrue(1 in manager.table.keys(), "The id of the task wasn't set to 1 despite 1 being available.")
+
+        manager.createTask("Walk the dog.")
+        self.assertTrue(2 in manager.table.keys(), "The id of the newest task wasn't set to new max id of 2.")
+        self.assertTrue(manager.max_id == 2, "The max id was not increased to 2 despite having two active tasks and id 1 being used currently.")
+
+        manager.deleteTask(1)
+        manager.createTask("Reading a book.")
+        self.assertTrue(1 in manager.table.keys(), "The id of the newest task wasn't set to the next available id of 1.")
+        self.assertTrue(manager.max_id == 2, "The max id incorrectly increased despite having two active tasks and id 1 being used currently.")
+
+
+
+
+
+
         
 
+
+        
 
 
 
