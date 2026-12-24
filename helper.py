@@ -1,5 +1,3 @@
-import json
-
 def isValidOp(input):
     """
     Returns True if the user's input is a valid operation, and False otherwise.
@@ -41,6 +39,37 @@ def isValidOp(input):
             return True
         return False
    
+
+def list_tasks(tasks, list_status: str =None) -> None:
+    """
+    Lists all tasks of a specified status, or all tasks if no status is specified.
+
+    Args:
+        tasks: A dictionary of tasks.
+        list_status: The status of the tasks to be listed. Defaults to None, in which case all tasks will be listed.
+    """
+
+    if len(tasks) == 0:
+        print("\nThere are no tasks to list. Create a task!\n")
+        return
+    
+    if not list_status:
+        print()
+        for task in tasks.values():
+            print(f'Task {task["id"]}: {task["description"]}')
+        print()
+    else:
+        valid_tasks = [tasks[task_id] for task_id in tasks if tasks[task_id]["status"] == list_status]
+
+        if len(valid_tasks) == 0:
+            print(f"\nThere are no tasks with the {list_status} status to list.\n")
+        else:
+            print()
+            for task in valid_tasks:
+                print(f'Task {task["id"]}: {task["description"]}')
+            print()
+    
+
 
 
 
