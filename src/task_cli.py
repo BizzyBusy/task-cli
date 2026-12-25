@@ -51,5 +51,3 @@ def main():
             json.dump(tasks, f, indent = 2)
 
 
-main()
-
