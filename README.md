@@ -75,7 +75,7 @@ $ task-cli delete 1
 ```
 
 ## Data Storage
-Tasks are persisted locally in a `tasks.json` file where a command is ran. This JSON file is generated automatically if it does not exist before a command is ran.
+Tasks are persisted locally in a `tasks.json` file within the directory where a command is ran. This JSON file is generated automatically if it does not exist in the directory where said command is ran.
 
 
 
