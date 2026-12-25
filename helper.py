@@ -1,8 +1,11 @@
-def isValidOp(input):
+from datetime import datetime as dt
+
+def isValidOp(input: list):
     """
     Returns True if the user's input is a valid operation, and False otherwise.
     
-    input: A list containing the arguments provided by the user, starting at input[1] (input is the direct result of sys.argv function called during app startup, and thus input[0] does not contain relevant information).
+    Args:
+        input: A list containing the arguments provided by the user, starting at input[1] (input is the direct result of sys.argv function called during app startup, and thus input[0] does not contain relevant information).
     """
 
     if len(input) < 2:
@@ -40,7 +43,7 @@ def isValidOp(input):
         return False
    
 
-def list_tasks(tasks, list_status: str =None) -> None:
+def list_tasks(tasks: dict, list_status: str =None) -> None:
     """
     Lists all tasks of a specified status, or all tasks if no status is specified.
 
@@ -68,21 +71,74 @@ def list_tasks(tasks, list_status: str =None) -> None:
             for task in valid_tasks:
                 print(f'Task {task["id"]}: {task["description"]}')
             print()
-    
 
 
+def add_task(tasks: dict, desc: str) -> None:
+    """
+    Creates a task and adds it to current table of tasks. Prints a statement indicating success and the task's id.
+
+    Args:
+        tasks: The current table of tasks.
+        desc:: The description for the task to be created.
+    """
+
+    id = int(max(tasks.keys(), key = int, default = 0)) + 1
+    new_task = {"id" : id,
+                "description" : desc,
+                "status" : "todo",
+                "createdAt" : dt.now().strftime("%A, %B %d, %Y at %I:%M %p"),
+                "updatedAt" : None
+                }
+
+    tasks[str(id)] = new_task
+    print(f'\nTask added successfully (ID: {id}).\n')
 
 
-#TODO 3: write functions that update JSON file (and creates it if it doesn't exist) based on the actions defined above
+def delete_task(tasks: dict, task_id: str) -> None:
+    """
+    Deletes task with task id 'task_id' from the current table of tasks. If no task with 'task_id' exists, then no change to the tasks occur.
 
-    # Add, Update, and Delete tasks: add, update, delete
+    Args:
+        tasks: The current table of tasks.
+        task_id: The task id of the task to be deleted.
+    """
 
-    # Mark a task as in progress or done: mark-in-progress, mark-done
+    res = tasks.pop(task_id, None)
+    if not res:
+        print(f'\nThere is no task with id {task_id} to delete.\n')
 
-    # List all tasks: list
 
-    # List all tasks that are done: list done
+def update_task(tasks: dict, task_id: str, new_desc: str) -> None:
+    """
+    Updates the description of task with task id 'task_id' in the current table of tasks, as well as the updatedAt field. If no task with 'task_id' exists or if the new description is the same as the old description, then no change to the tasks occur.
 
-    # List all tasks that are not started: list todo
+    Args:
+        tasks: The current table of tasks.
+        task_id: The task id of the task to be updated.
+        new_desc: The new description for the updated task.
+    """
+    if task_id not in tasks:
+        print(f'\nThere is no task with id {task_id} to update.\n')
+    elif tasks[task_id]["description"] == new_desc:
+        print(f'\nThe new description is the same as the current description for this task.\n')
+    else:
+        tasks[task_id]["description"] = new_desc
+        tasks[task_id]["updatedAt"] = dt.now().strftime("%A, %B %d, %Y at %I:%M %p")
 
-    # List all tasks that are in progress: list in-progress
+
+def mark_task(tasks: dict, task_id: str,  new_status: str) -> None:
+    """
+    Changes the status of the task with task id 'task_id' to 'new_status'. If there is no task with id 'task_id' or 'new_status' is the same as the task's current status, nothing occurs.
+
+    Args:
+        tasks: The current table of tasks.
+        task_id: The task id of the task to be updated.
+        status: The new status for the task being marked.
+    """
+
+    if task_id not in tasks:
+        print(f'\nThere is no task with id {task_id} to mark.\n')
+    elif tasks[task_id]["status"] == new_status:
+        print(f'\nThe new status is the same as the current description for this task.\n')
+    else:
+        tasks[task_id]["status"] = new_status
