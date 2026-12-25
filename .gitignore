@@ -6,3 +6,6 @@ __pycache__/
 .coverage
 coverage.xml
 tasks.json
+
+# Ignore packaging metadata folder
+*.egg-info/
